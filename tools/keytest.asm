@@ -1,0 +1,105 @@
+; Orao key test (diagnostic)
+:START ADDRESS: $0400
+ LDA #$62
+ STA $0218
+ LDA #$E7
+ STA $0219
+ LDA #$08
+ STA $0202
+ LDA #$09
+ STA $0203
+ LDA #$0C
+ JSR $E762
+:MAIN: JSR $E5B0
+ STA :BUF:
+ LDA #$00
+ STA $FA
+ LDX #$00
+:RD: LDA :ROWS:,X
+ STA :RDI:+1
+:RDI: LDA $8700
+ STA :BUF1:,X
+ INX
+ CPX #$08
+ BNE :RD:
+ LDX #$00
+:CP: LDA :BUF:,X
+ CMP :PREV:,X
+ BNE :DIFF:
+ INX
+ CPX #$09
+ BNE :CP:
+ JMP :MAIN:
+:DIFF: LDX #$00
+:CY: LDA :BUF:,X
+ STA :PREV:,X
+ INX
+ CPX #$09
+ BNE :CY:
+ LDA #$4B
+ JSR $E762
+ LDA #$3D
+ JSR $E762
+ LDA :BUF:
+ JSR :PRH:
+ LDA #$00
+ STA :IX:
+:PL: LDA #$20
+ JSR $E762
+ LDX :IX:
+ LDA :BUF1:,X
+ JSR :PRH:
+ INC :IX:
+ LDA :IX:
+ CMP #$08
+ BNE :PL:
+ LDA #$0A
+ JSR $E762
+ LDA #$0D
+ JSR $E762
+ JMP :MAIN:
+:PRH: STA :TMP:
+ LSR
+ LSR
+ LSR
+ LSR
+ JSR :PRN:
+ LDA :TMP:
+ AND #$0F
+:PRN: CMP #$0A
+ BCC :PR1:
+ ADC #$36
+ JMP $E762
+:PR1: ADC #$30
+ JMP $E762
+:ROWS:
+ $FE
+ $FD
+ $FB
+ $F7
+ $EF
+ $DF
+ $BF
+ $7F
+:BUF: $00
+:BUF1:
+ $00
+ $00
+ $00
+ $00
+ $00
+ $00
+ $00
+ $00
+:PREV:
+ $FF
+ $FF
+ $FF
+ $FF
+ $FF
+ $FF
+ $FF
+ $FF
+ $FF
+:IX: $00
+:TMP: $00
