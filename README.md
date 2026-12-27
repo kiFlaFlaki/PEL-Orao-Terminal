@@ -77,4 +77,4 @@ PF2 = `$12` and PF3 = `$13`, the beep via `$8800`, the 6551 status bit layout, t
 
 ## Licence
 
-Not chosen yet. Add a `LICENSE` file before publishing if you want others to reuse the code.
+[MIT](LICENSE)
